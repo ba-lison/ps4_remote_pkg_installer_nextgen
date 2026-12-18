@@ -356,6 +356,7 @@ int main(void)
     }
 
     LOG_INFO("shutting down");
+    diag_note("exit-start");
 
     /* Stop services first. ui_fini() destroys the icon textures and the
      * font atlas, which must happen while their renderer still exists:
@@ -363,27 +364,40 @@ int main(void)
      * tears the subsystem down entirely: freeing them afterwards (as the
      * old order did) is a use-after-free at exit. */
     server_stop();
+    diag_note("exit-after-server");
     if (s_ui_ok) {
         ui_fini();
     }
+    diag_note("exit-after-ui");
     taskman_stop();
+    diag_note("exit-after-taskman");
     bgft_fini();
+    diag_note("exit-after-bgft");
     appinst_fini();
+    diag_note("exit-after-appinst");
     netmon_stop();
+    diag_note("exit-after-netmon");
 
     if (s_ui_ok) {
         SDL_DestroyRenderer(s_renderer);
+        diag_note("exit-after-sdl-renderer");
         SDL_DestroyWindow(s_window);
+        diag_note("exit-after-sdl-window");
         SDL_Quit();
+        diag_note("exit-after-sdl-quit");
     }
     pad_fini();
+    diag_note("exit-after-pad");
 
     if (s_user_service_owned) {
         sceUserServiceTerminate();
+        diag_note("exit-after-user-term");
     }
     modules_unload();
+    diag_note("exit-after-modules");
 
     dbglogger_stop();
+    diag_note("exit-return-0");
 
     return 0;
 }
