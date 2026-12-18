@@ -29,6 +29,7 @@
 
 #include <orbis/Pad.h>
 #include <orbis/Sysmodule.h>
+#include <orbis/SystemService.h>
 #include <orbis/_types/pad.h>
 #include <orbis/_types/sysmodule.h>
 #include <orbis/UserService.h>
@@ -185,6 +186,30 @@ static void ensure_user_service(void)
 static void libc_enable_locks(void)
 {
     __libc.threads_minus_1 = 1;
+}
+
+/*
+ * Hands the process back to the system shell, as PS4 homebrew is expected to:
+ * returning from main ends in a raw _exit(), which the system treats as an
+ * abnormal termination. The shell kills the process asynchronously, so wait
+ * for it; returning is only the fallback for a refused request.
+ */
+static void exit_to_shell(void)
+{
+    char note[40];
+    int ret;
+    int i;
+
+    if (!modules_is_loaded(ORBIS_SYSMODULE_INTERNAL_SYSTEM_SERVICE)) {
+        return;
+    }
+    diag_note("exit-loadexec");
+    ret = sceSystemServiceLoadExec("exit", NULL);
+    snprintf(note, sizeof(note), "exit-loadexec-ret-%08X", (unsigned)ret);
+    diag_note(note);
+    for (i = 0; ret >= 0 && i < 100; ++i) { /* 10 s max */
+        usleep(100 * 1000);
+    }
 }
 
 int main(void)
@@ -419,10 +444,13 @@ int main(void)
         sceUserServiceTerminate();
         diag_note("exit-after-user-term");
     }
-    modules_unload();
-    diag_note("exit-after-modules");
 
+    /* System modules stay loaded: server_stop() gives up on connection
+     * threads after 5 s, so one may still be executing inside libSceNet or
+     * libSceHttp, and LoadExec itself lives in libSceSystemService. The
+     * kernel reclaims them with the process. */
     dbglogger_stop();
+    exit_to_shell();
     diag_note("exit-return-0");
 
     return 0;
