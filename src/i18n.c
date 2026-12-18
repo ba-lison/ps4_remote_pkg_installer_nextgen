@@ -52,16 +52,14 @@ static const char* const s_en[STR_COUNT] = {
     [STR_EMPTY_HINT]  = "Send installs from any device on this network:",
     [STR_RANGE_OF]    = "%d-%d of %d",
     [STR_ACTIVITY_LOG] = "ACTIVITY LOG",
-    [STR_FOOTER_HELP] =
-        "D-Pad Select   |   X Pause/Resume   |   O Stop   |   "
-        "Square Retry   |   Triangle Details   |   OPTIONS Exit",
+    [STR_FOOTER_HELP] = "D-Pad Select   |   X Pause/Resume   |   O Stop   |   Square Retry   |   Triangle Details   |   OPTIONS Exit",
 };
 
 static const char* const s_pt[STR_COUNT] = {
     [STR_STATE_REGISTERED]    = "REGISTRADO",
     [STR_STATE_DOWNLOADING]   = "BAIXANDO",
     [STR_STATE_PAUSED]        = "PAUSADO",
-    [STR_STATE_COMPLETED]     = "CONCLU\xc3\x8dDO",
+    [STR_STATE_COMPLETED]     = "CONCLU\xc3\x8d" "DO",
     [STR_STATE_INSTALLED]     = "INSTALADO",
     [STR_STATE_FAILED]        = "FALHOU",
     [STR_STATE_STOPPED]       = "PARADO",
@@ -91,12 +89,10 @@ static const char* const s_pt[STR_COUNT] = {
     [STR_ERROR_LABEL]    = "ERRO",
 
     [STR_EMPTY_TITLE] = "Nenhuma transfer\xc3\xaancia ainda.",
-    [STR_EMPTY_HINT]  = "Envie instala\xc3\xa7\xc3\xb5es de qualquer aparelho da rede:",
+    [STR_EMPTY_HINT]  = "Envie instala\xc3\xa7\xc3\xb5" "es de qualquer aparelho da rede:",
     [STR_RANGE_OF]    = "%d-%d de %d",
     [STR_ACTIVITY_LOG] = "LOG DE ATIVIDADE",
-    [STR_FOOTER_HELP] =
-        "D-Pad Selecionar  |  X Pausar/Retomar  |  O Parar  |  "
-        "Quadrado Reenviar  |  Tri\xc3\xa2ngulo Detalhes  |  OPTIONS Sair",
+    [STR_FOOTER_HELP] = "D-Pad Selecionar  |  X Pausar/Retomar  |  O Parar  |  Quadrado Reenviar  |  Tri\xc3\xa2ngulo Detalhes  |  OPTIONS Sair",
 };
 
 void i18n_init(void)
