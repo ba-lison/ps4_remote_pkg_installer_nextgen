@@ -128,7 +128,6 @@ static const char* state_name(task_state_t state)
     switch (state) {
         case TASK_STATE_PENDING: return "PENDING";
         case TASK_STATE_PREPARING: return "PREPARING";
-        case TASK_STATE_REGISTERED: return "STARTING";
         case TASK_STATE_REGISTERED: return i18n_tr(STR_STATE_REGISTERED);
         case TASK_STATE_RUNNING: return i18n_tr(STR_STATE_DOWNLOADING);
         case TASK_STATE_PAUSED: return i18n_tr(STR_STATE_PAUSED);
